@@ -1,0 +1,17 @@
+# Video recordings
+recording.mp4
+*.mp4
+*.mkv
+*.avi
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+
+# System / IDE
+.system_generated/
+.gemini/
+.vscode/
+.idea/

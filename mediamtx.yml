@@ -1,0 +1,18 @@
+# MediaMTX Configuration for ANPR RTSP Server
+logLevel: info
+logDestinations: [stdout]
+
+# RTSP Server Settings
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp, udp]
+
+# WebRTC & HLS (browser preview)
+webrtc: yes
+webrtcAddress: :8889
+hls: yes
+hlsAddress: :8888
+
+paths:
+  live:
+  all_others:
