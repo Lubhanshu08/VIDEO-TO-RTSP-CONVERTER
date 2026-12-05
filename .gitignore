@@ -3,6 +3,7 @@ recording.mp4
 *.mp4
 *.mkv
 *.avi
+uploads/
 
 # Python cache
 __pycache__/
@@ -15,3 +16,5 @@ __pycache__/
 .gemini/
 .vscode/
 .idea/
+.controller_state.json
+.controller_settings.json

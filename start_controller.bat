@@ -6,8 +6,7 @@ echo   ANPR RTSP Stream Controller with Live Control Panel
 echo ========================================================
 echo.
 echo Starting RTSP Server and Web Controller...
-echo Web Dashboard: http://localhost:5000
-echo RTSP Stream:   rtsp://localhost:8554/live
+echo (Default ports: Web 5000, RTSP 8554; switches automatically if busy)
 echo.
-python stream_controller.py
+python stream_controller.py %*
 pause

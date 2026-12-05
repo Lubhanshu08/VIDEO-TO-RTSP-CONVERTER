@@ -9,9 +9,11 @@ A complete RTSP streaming server and interactive controller for `recording.mp4` 
 1. **Start the Controller & Stream:**
    Double-click [`start_controller.bat`](start_controller.bat) (or run `python stream_controller.py`).
    This automatically starts:
-   - MediaMTX RTSP Server
+   - MediaMTX RTSP Server (default port `8554`, automatically switches to the next free port if busy)
    - Low-latency H.264 stream pipeline
-   - Web Control Dashboard at [http://localhost:5000](http://localhost:5000)
+   - Web Control Dashboard (default at [http://localhost:5000](http://localhost:5000), automatically switches to the next free port if busy)
+
+   Optional flags: `python stream_controller.py --video path/to/video.mp4 --port 5000 --rtsp-port 8554 --no-browser`
 
 2. **Stop the Controller & Stream:**
    Double-click [`stop_controller.bat`](stop_controller.bat).
@@ -23,17 +25,21 @@ A complete RTSP streaming server and interactive controller for `recording.mp4` 
 Open the **Web Dashboard** at **[http://localhost:5000](http://localhost:5000)** (or from your phone/laptop on the same Wi-Fi using `http://<YOUR_LAN_IP>:5000`).
 
 ### Dashboard Features:
-- **Live Video Preview:** Monitor what the RTSP stream is currently broadcasting.
+- **Change Recording Directly in the UI:** Switch videos on the fly without editing code — pick from workspace/recent videos, browse folders & drives on the PC, use the native OS **Browse PC...** file picker, paste a file path, or drag-and-drop upload a video file.
+- **Live Video Preview:** Monitor what the RTSP stream is currently broadcasting with resolution, FPS, and timeline hover preview.
 - **⏯ Play / Pause:** Freezes the stream on the current frame. Connected ANPR clients / VLC stay connected without dropping or timing out.
-- **⏮ Start from Beginning:** Instantly resets the video to `00:00:00`.
-- **🎚 Interactive Timeline Scrubber:** Drag the slider to seek to any point in the 2h 47m recording.
+- **🔁 Loop Toggle:** Toggle continuous looping on or off.
+- **⏮ Restart:** Instantly resets the video to `00:00:00`.
+- **🎚 Interactive Timeline Scrubber:** Drag the slider to seek to any point in the recording.
 - **⏪ -10s / +10s ⏩:** Quick skip buttons.
 - **◀ 1 Frame / 1 Frame ▶:** Step frame-by-frame (ideal for zooming in on license plates!).
-- **⏱ Playback Speed:** Change speed to `0.25x`, `0.5x`, `1.0x`, `1.5x`, or `2.0x`.
+- **⏱ Playback Speed:** Change speed to `0.25x`, `0.5x`, `1.0x`, `1.5x`, `2.0x`, or `4.0x`.
 
 ### Keyboard Shortcuts (in the Web Dashboard):
 - <kbd>Space</kbd> : Play / Pause
 - <kbd>R</kbd> : Restart from Beginning
+- <kbd>L</kbd> : Toggle Loop
+- <kbd>O</kbd> : Open Recording Switcher
 - <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> : Skip -10s / +10s
 - <kbd>,</kbd> / <kbd>.</kbd> : Previous / Next Frame
 
@@ -61,6 +67,10 @@ You can also control the stream via HTTP requests from your ANPR scripts:
 - **Seek Relative (+/- seconds):** `POST http://localhost:5000/api/seek_delta` with body `{"delta": 10}`
 - **Step Frame (+/- frames):** `POST http://localhost:5000/api/step` with body `{"delta": 1}`
 - **Set Speed:** `POST http://localhost:5000/api/speed` with body `{"speed": 0.5}`
+- **Set Loop:** `POST http://localhost:5000/api/loop` with body `{"loop": true}`
+- **List Recordings:** `GET http://localhost:5000/api/videos/list`
+- **Switch Recording:** `POST http://localhost:5000/api/videos/select` with body `{"path": "C:/videos/sample.mp4"}`
+- **Upload Recording:** `POST http://localhost:5000/api/videos/upload` (`multipart/form-data` `file`)
 - **Get Status:** `GET http://localhost:5000/api/status`
 
 ---

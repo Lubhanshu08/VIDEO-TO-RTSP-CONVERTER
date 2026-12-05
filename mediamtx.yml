@@ -13,6 +13,11 @@ webrtcAddress: :8889
 hls: yes
 hlsAddress: :8888
 
+# Disable unused protocols so their default ports (1935, 8890, 8892) do not conflict
+rtmp: no
+srt: no
+moq: no
+
 paths:
   live:
   all_others:

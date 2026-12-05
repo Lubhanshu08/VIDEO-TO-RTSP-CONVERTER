@@ -1,7 +1,31 @@
-import cv2
+import json
+import os
+import sys
 import time
+import cv2
 
-rtsp_url = "rtsp://localhost:8554/live"
+
+def resolve_rtsp_url():
+    if len(sys.argv) > 1:
+        arg = sys.argv[1].strip()
+        if arg.isdigit():
+            return f"rtsp://localhost:{arg}/live"
+        return arg
+
+    state_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".controller_state.json")
+    if os.path.exists(state_file):
+        try:
+            with open(state_file, "r", encoding="utf-8") as f:
+                state = json.load(f)
+            if state.get("rtsp_url"):
+                return state["rtsp_url"]
+        except Exception:
+            pass
+
+    return "rtsp://localhost:8554/live"
+
+
+rtsp_url = resolve_rtsp_url()
 print(f"Connecting to RTSP Stream: {rtsp_url}")
 
 cap = cv2.VideoCapture(rtsp_url)
